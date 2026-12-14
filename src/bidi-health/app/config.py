@@ -57,7 +57,7 @@ class AppConfig(BaseModel):
     # audio_idle_exit_seconds: end the audio probe after this many seconds
     #   without a frame, instead of waiting for turnComplete / finished=true.
     #   Needed for apps whose model never marks the end of a turn — the
-    #   simultaneous translation model (gemini-3.5-live-translate-preview)
+    #   simultaneous translation model (gemini-4-live-translate)
     #   streams transcript chunks and sends neither signal.
     ws_query_params: dict[str, str] | None = None
     setup_message: str | None = None

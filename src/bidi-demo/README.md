@@ -1,3 +1,5 @@
+> **Deprecated / Disabled**: `bidi-demo` has been retired and disabled. See the official ADK Streaming documentation instead: https://google.github.io/adk-docs/streaming/
+
 # ADK Gemini Live API Toolkit Demo
 
 A working demonstration of real-time bidirectional streaming with Google's Agent Development Kit (ADK). This FastAPI application showcases WebSocket-based communication with Gemini models, supporting multimodal requests (text, audio, and image/video input) and flexible responses (text or audio output).

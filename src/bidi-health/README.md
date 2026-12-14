@@ -235,8 +235,8 @@ orderings depending on the model and whether grounding tools are used:
 |---|---|---|---|---|
 | **Standard** | bidi-demo | Cumulative (each event contains full text so far) | Sent with full text | After `finished` |
 | **Grounding** | grounding-demo | Cumulative, arrive **after** `turnComplete` | Sent with full text, also after `turnComplete` | Before any output |
-| **Translator** | adk-live-translator agent mode, casestudiesforest (both `gemini-3.1-flash-live-preview`) | Incremental (each event is a new chunk) | **Never sent** | After last chunk |
-| **Simultaneous** | adk-live-translator `?simul=true` (`gemini-3.5-live-translate-preview`) | Incremental | **Never sent** | **Never sent** |
+| **Translator** | adk-live-translator agent mode (`gemini-4-live`), casestudiesforest (`gemini-3.1-flash-live-preview`) | Incremental (each event is a new chunk) | **Never sent** | After last chunk |
+| **Simultaneous** | adk-live-translator `?simul=true` (`gemini-4-live-translate`) | Incremental | **Never sent** | **Never sent** |
 
 The probe uses `append` (not replace) for output transcription so both
 cumulative and incremental patterns produce usable text. For cumulative
@@ -263,7 +263,7 @@ Exit conditions, checked in order:
 
 The translator serves two models off one deployment, picked per connection by
 the `simul` query param, and they fail independently — a broken
-`gemini-3.5-live-translate-preview` leaves the agent-mode probe green. So
+`gemini-4-live-translate` leaves the agent-mode probe green. So
 `apps.yaml` carries a second entry (`adk-live-translator-simul-prod`) pointing
 at the same `ws_url` with `simul: "true"` in `ws_query_params`. Both translate
 the same English query to Japanese, so both uptime checks use the same `東京`

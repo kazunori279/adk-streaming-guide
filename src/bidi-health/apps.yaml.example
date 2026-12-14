@@ -43,7 +43,7 @@ apps:
     # "東京" in outputTranscription. Set the Cloud Monitoring matcher to "東京".
 
   # Same app in a mode that runs a different model, so it needs its own entry:
-  # ?simul=true selects gemini-3.5-live-translate-preview instead of the agent
+  # ?simul=true selects gemini-4-live-translate instead of the agent
   # model. That model streams transcript chunks and never marks the end of a
   # turn — no turnComplete, no finished=true — so the audio probe has to end on
   # a quiet gap instead. Without audio_idle_exit_seconds it would always time out.

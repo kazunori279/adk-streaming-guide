@@ -264,9 +264,9 @@ async def audio_probe(app: AppConfig, defaults: Defaults, pcm: bytes) -> ProbeRe
        with full text → turnComplete.  Each partial replaces the previous.
     2. Grounding apps (grounding-demo): turnComplete fires FIRST with no
        output, then cumulative partials arrive late, ending with finished=true.
-    3. Translator agent mode (gemini-3.1-flash-live-preview): incremental
+    3. Translator agent mode (gemini-4-live): incremental
        (non-cumulative) chunks → turnComplete.  finished=true is never sent.
-    4. Translator simultaneous mode (gemini-3.5-live-translate-preview):
+    4. Translator simultaneous mode (gemini-4-live-translate):
        incremental chunks and NOTHING else — neither finished=true nor
        turnComplete ever arrives, so the turn has no end marker.
 
